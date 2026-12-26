@@ -1,0 +1,15 @@
+import { Top } from '@/components/ui';
+import { SITE } from '@/lib/site';
+export const metadata = { title: 'Terms & Conditions — NiajaChow' };
+export default function Terms() {
+  return <><Top /><div className="wrap legal" style={{ paddingTop: 16 }}><h1>Terms &amp; Conditions</h1><p><small>Last updated: December 2026</small></p>
+    <p>NiajaChow (“we”, “us”) is a platform, operated by {SITE.owner}, that connects customers in Ibadan, Nigeria with kitchens, bakeries and independent riders. By using NiajaChow you agree to these terms.</p>
+    <h2>1. Our role</h2><p>We provide the app and the matching service. Food is prepared and sold by independent vendors. Deliveries are made by independent riders who are not our employees. Vendors are responsible for the quality and safety of their food.</p>
+    <h2>2. Customers</h2><ul><li>Prices are shown in Naira. The delivery fee is calculated from distance and shown before you order.</li><li>Payment is cash or bank transfer to the rider on delivery. Please give accurate phone number and address.</li><li>A vendor may decline an order. Repeated fake or abandoned orders may lead to being blocked.</li><li>Report problems within 24 hours through Help &amp; feedback.</li></ul>
+    <h2>3. Vendors</h2><ul><li>Joining is free at launch. We charge no commission on food. We may introduce paid advertising slots and will tell you first.</li><li>You must keep menus, prices and opening status accurate and prepare orders promptly and hygienically.</li><li>We pay you for delivered orders (food value) by bank transfer to the account you provide, normally the next business day after we receive the money from the rider.</li></ul>
+    <h2>4. Riders</h2><ul><li>We keep 15% of each delivery fee. The rider keeps the rest.</li><li>You collect food money and delivery fee from the customer and must pay us the food money and our 15% as instructed. If what you owe reaches ₦20,000, new jobs are paused until we confirm your payment.</li><li>Before approval you must give your real legal name, NIN, vehicle registration number and a guarantor. You consent to a one-time verification fee of ₦300, deducted after your first delivery. Providing false information leads to removal and may be reported to the authorities.</li><li>Obey traffic laws, wear a helmet and treat food and customers with care.</li></ul>
+    <h2>5. Ratings and conduct</h2><p>Customers may rate kitchens and riders. We may suspend accounts with repeated low ratings, fraud, harassment or illegal activity.</p>
+    <h2>6. Liability</h2><p>To the extent allowed by law, we are not liable for food quality, delays caused by traffic or weather, or losses from vendors’ or riders’ actions. Nothing here limits rights you have under Nigerian law.</p>
+    <h2>7. Changes and contact</h2><p>We may update these terms and will post the new date here. Questions: {SITE.phones.join(' / ')} · {SITE.email}.</p>
+    <h2>8. Governing law</h2><p>These terms are governed by the laws of the Federal Republic of Nigeria.</p></div></>;
+}

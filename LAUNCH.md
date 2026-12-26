@@ -13,6 +13,14 @@
 8. In /admin → Settings: set your bank account (riders pay you here), WhatsApp number, cash limit (20000) and NIN fee (300).
 9. **Deploy:** GitHub → vercel.com → import → add the 3 env vars (URL, anon key, service role key) → Deploy.
 
+## A2. Upgrading an existing database (v3)
+If you already ran schema.sql (v1+v2) and grants, run ONLY `supabase/upgrade_v3.sql` once. It adds: cities & areas (Ibadan is created automatically), reports, pay-on-delivery blocking, trending, kitchen profiles, and renames the Rice category to Spooned.
+**Adding a new city (e.g. Osogbo):** /admin → "Cities & areas" → type city and state → tap "Use my location as the city centre" while you are there → Add city → tap Areas → add areas (tap "I am in this area now" while standing in each) → tap **Show** to make the city visible to customers. Vendors and riders choose their city when they register.
+
+## A3. Upgrading the database step by step (each file ONCE, in order)
+Run in Supabase SQL Editor: `supabase/upgrade_v3.sql` (cities, reports, kitchens), then `upgrade_v4.sql` (photos, notifications, analytics), then `upgrade_v5.sql` (saved addresses, home banner). If a file says "already exists", you already ran it: skip to the next one.
+Photos are stored in Supabase Storage (bucket `photos`, created by v4). Images are shrunk on the phone before upload.
+
 ## B. Money flow (v2)
 - Rider collects food + delivery from the customer.
 - Rider owes NiajaChow = food money + your 15% of the delivery fee (+ ₦300 NIN fee after first delivery). Rider keeps 85% of the delivery fee.
@@ -33,4 +41,5 @@ Rider submits NIN, name, bike reg. number, guarantor → /admin shows it (NIN ma
 - Test everything on real phones Dec 22–23: order → accept → ready → pick up → delivered → rate → rider pays → admin confirms → vendor paid.
 - This was built and compiles, but is **not yet tested against a live Supabase project**.
 - Contact details are in `src/lib/site.ts` (brand "Bolgreen"; email/TikTok are as you gave them: Bolgren84).
+- Notifications: bell + repeating ring sound work while the app is open (vendors/riders tap 'Turn on sound' once). Push alerts when the app is CLOSED are not built yet (next step, needs extra keys).
 - Not built yet: grocery stores (planned January), WhatsApp/SMS codes, face match, Paystack online payment, vendor photos, push notifications.

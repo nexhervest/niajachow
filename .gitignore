@@ -1,3 +1,8 @@
 node_modules
 .next
 .env.local
+
+# Local files and secrets
+.env.local
+zip-inspection/
+*.zip
