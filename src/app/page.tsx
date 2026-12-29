@@ -1,4 +1,5 @@
 'use client';
+import { kindIcon } from '@/lib/app';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -65,9 +66,9 @@ export default function Home() {
       <div className="steps"><div><span>👆</span><u>{t('s1')}</u></div><div><span>🛍️</span><u>{t('s2')}</u></div><div><span>🏍️</span><u>{t('s3')}</u></div></div>
       {act && <Link className="promo" href={`/track/${act.code}`}><b>🛵 Track your order {act.code}</b><p>{(t('st') as string[])[[0, 1, 2, 2][['new', 'accepted', 'ready', 'picked'].indexOf(act.status)]]}</p></Link>}
       {banner && <div className="promo"><b>{banner.t}</b><p>{banner.b}</p></div>}
-      <div className="tiles">{([['🍲', 'Kitchens', '/kitchens'], ['🥖', 'Bakeries', '/kitchens?kind=bakery'], ['🛒', 'Local markets', ''], ['🏪', 'Shops', ''], ['💊', 'Pharmacies', ''], ['📦', 'Packages', '']] as [string, string, string][]).map(([e, n, h]) => <button key={n} className={'tile' + (h ? '' : ' soon')} onClick={() => h ? r.push(h) : setInfo(n + ' are coming soon. Kitchens and bakeries are open now!')}>{e}<span>{n}</span>{!h && <i>Soon</i>}</button>)}</div>{info && <p className="note">{info}</p>}
+      <div className="tiles">{([['🍲', 'Kitchens', '/kitchens'], ['🥖', 'Bakeries', '/kitchens?kind=bakery'], ['🔥', 'Street food & grills', '/kitchens?kind=grill'], ['🛒', 'Local markets', ''], ['🏪', 'Shops', ''], ['💊', 'Pharmacies', '']] as [string, string, string][]).map(([e, n, h]) => <button key={n} className={'tile' + (h ? '' : ' soon')} onClick={() => h ? r.push(h) : setInfo(n + ' are coming soon. Kitchens and bakeries are open now!')}>{e}<span>{n}</span>{!h && <i>Soon</i>}</button>)}</div>{info && <p className="note">{info}</p>}
       {home && <>
-        {top.length > 0 && <><h2>⭐ Featured</h2><div className="hscroll">{top.map(k => <Link key={k.id} href={`/kitchen/${k.id}`} className="fcard"><div className="fimg">{k.logo_url ? <img src={k.logo_url} alt="" /> : <span>{k.kind === 'bakery' ? '🥖' : '🍲'}</span>}</div>
+        {top.length > 0 && <><h2>⭐ Featured</h2><div className="hscroll">{top.map(k => <Link key={k.id} href={`/kitchen/${k.id}`} className="fcard"><div className="fimg">{k.logo_url ? <img src={k.logo_url} alt="" /> : <span>{kindIcon(k.kind)}</span>}</div>
           <div className="frow"><b>{k.shop_name}</b><button className="heart" aria-label="Favourite" onClick={e => { e.preventDefault(); toggleFav(k.id); }}>{favs.includes(k.id) ? '❤️' : '🤍'}</button></div>
           <div className="frow"><small>🛵 From ₦500 · <span className={k.is_open ? 'ok2' : 'bad2'}>{k.is_open ? 'Open' : 'Closed'}</span></small><small>{k.rating ? `⭐ ${k.rating} (${k.reviews})` : 'New'}</small></div></Link>)}</div></>}
         {tr?.foods?.length > 0 && <><h2>🔥 Trending this week</h2>{tr.foods.map((x: any, i: number) => <Link key={i} className="trow" href={`/kitchen/${x.vendor_id}`}><div><b>{x.name}</b><small>{x.shop_name}</small></div><span>🔥 {x.n}</span></Link>)}</>}

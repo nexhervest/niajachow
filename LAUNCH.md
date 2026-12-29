@@ -21,6 +21,9 @@ If you already ran schema.sql (v1+v2) and grants, run ONLY `supabase/upgrade_v3.
 Run in Supabase SQL Editor: `supabase/upgrade_v3.sql` (cities, reports, kitchens), then `upgrade_v4.sql` (photos, notifications, analytics), then `upgrade_v5.sql` (saved addresses, home banner). If a file says "already exists", you already ran it: skip to the next one.
 Photos are stored in Supabase Storage (bucket `photos`, created by v4). Images are shrunk on the phone before upload.
 
+## A4. Something not working? Open /status
+Open `your-site-address/status`. It shows which keys or database parts are missing and which upgrade file to run. Then run `supabase/upgrade_v6.sql` once (Street food & grills type + the check used by /status).
+
 ## B. Money flow (v2)
 - Rider collects food + delivery from the customer.
 - Rider owes NiajaChow = food money + your 15% of the delivery fee (+ ₦300 NIN fee after first delivery). Rider keeps 85% of the delivery fee.

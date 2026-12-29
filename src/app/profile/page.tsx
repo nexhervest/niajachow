@@ -9,7 +9,7 @@ import PhotoPick from '@/components/PhotoPick';
 export default function Profile() {
   const me = useMe(); const { favs } = useFavs();
   const [sec, setSec] = useState(''); const [name, setName] = useState(''); const [addrs, setAddrs] = useState<any[]>([]); const [na, setNa] = useState({ label: '', address: '' }); const [pos, setPos] = useState<[number, number] | null>(null);
-  const [ks, setKs] = useState<any[]>([]); const [msg, setMsg] = useState(''); const [av, setAv] = useState<string | null>(null);
+  const [pin, setPin] = useState(''); const [rc, setRc] = useState(''); const [ks, setKs] = useState<any[]>([]); const [msg, setMsg] = useState(''); const [av, setAv] = useState<string | null>(null);
   useEffect(() => { if (me) setName(me.name); }, [me]);
   const load = async () => { if (!me) return; setAddrs((await sb.from('addresses').select('*').eq('user_id', me.id).order('created_at')).data || []); };
   useEffect(() => { load(); }, [me?.id]); // eslint-disable-line
@@ -29,7 +29,11 @@ export default function Profile() {
       {row('favs', '❤️', 'Favourite kitchens', String(favs.length))}{sec === 'favs' && <div className="sum">{ks.filter(k => favs.includes(k.id)).map(k => <Link key={k.id} className="trow" href={`/kitchen/${k.id}`}><b>{k.shop_name}</b><span>{k.rating ? `⭐ ${k.rating}` : 'New'}</span></Link>)}{!favs.length && <p className="note">Tap the heart on a kitchen to save it here.</p>}</div>}
       {lnk('/activity', '🧾', 'Order history & reports')}
       {me.role !== 'customer' && lnk('/' + me.role, '🛠️', 'My dashboard')}
-      <button className="prow" onClick={() => setSec(sec === 'wallet' ? '' : 'wallet')}><span>👛 Wallet</span><span><b className="badge">Soon</b></span></button>{sec === 'wallet' && <p className="note">Online payment and wallet are coming after launch.</p>}</>}
+      <button className="prow" onClick={() => setSec(sec === 'wallet' ? '' : 'wallet')}><span>👛 Wallet</span><span><b className="badge">Soon</b></span></button>{sec === 'wallet' && <p className="note">Online payment and wallet are coming after launch.</p>}
+      {row('sec', '🔐', 'PIN & recovery code')}{sec === 'sec' && <div className="sum"><label className="f">New 6-number PIN</label><input className="in" type="password" inputMode="numeric" maxLength={6} value={pin} onChange={e => setPin(e.target.value.replace(/\D/g, ''))} /><br /><br />
+        <button className="btn" onClick={async () => { if (!/^\d{6}$/.test(pin)) return setMsg('PIN must be 6 numbers'); const { error } = await sb.auth.updateUser({ password: pin }); setMsg(error ? error.message : '✅ PIN changed'); setPin(''); }}>Change PIN</button>
+        <button className="btn ghost" style={{ marginTop: 8 }} onClick={async () => { const { data: { session } } = await sb.auth.getSession(); try { const res = await fetch('/api/recovery', { method: 'POST', headers: { Authorization: 'Bearer ' + session?.access_token } }); const j = await res.json(); if (j.code) { setRc(j.code); setMsg(''); } else setMsg(j.error || 'Could not create a code'); } catch { setMsg('Server not reachable'); } }}>Create a new recovery code</button>
+        {rc && <><div className="code">{rc}</div><p className="note">Take a screenshot. This replaces your old code.</p></>}<p className="note">{msg}</p></div>}</>}
     <h2>More</h2>
     {row('lang', '🌍', 'Language')}{sec === 'lang' && <LangBar />}
     {lnk('/help', '❓', 'FAQs & get help')}{lnk('/terms', '📄', 'Terms & Conditions')}{lnk('/privacy', '🔒', 'Privacy Policy')}

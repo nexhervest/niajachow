@@ -1,4 +1,5 @@
 'use client';
+import { kindIcon } from '@/lib/app';
 import { useState } from 'react';
 import { sb } from '@/lib/sb';
 import { naira, useMe, usePoll } from '@/lib/app';
@@ -29,7 +30,7 @@ export default function Vendor() {
   const saveBank = async () => { if (!/^\d{10}$/.test(bank.account_no) || bank.bank_name.trim().length < 3 || bank.account_name.trim().length < 3) return setMsg('Bank name, 10-digit account number and account name please'); const { error } = await sb.from('vendors').update(bank).eq('id', v.id); setMsg(error ? error.message : '✅ Bank details saved'); };
   const pin = () => navigator.geolocation.getCurrentPosition(async p => { await sb.from('vendors').update({ lat: p.coords.latitude, lng: p.coords.longitude }).eq('id', v.id); setMsg('📍 Shop location saved'); }, () => setMsg('Please allow location'));
   if (!me || !v) return <><Top /><p className="empty">…</p></>;
-  return <><Top /><div className="wrap" style={{ paddingTop: 12 }}><LangBar /><h2>{v.kind === 'bakery' ? '🥖' : '🍲'} {v.shop_name}</h2>
+  return <><Top /><div className="wrap" style={{ paddingTop: 12 }}><LangBar /><h2>{kindIcon(v.kind)} {v.shop_name}</h2>
     {!v.approved && <p className="note"><b>⏳ Waiting for admin approval. You can add your menu after approval.</b></p>}
     {v.approved && <>
       <Link className="btn ghost" href="/activity">📊 History, analytics &amp; reports</Link>

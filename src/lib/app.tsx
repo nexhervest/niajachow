@@ -12,6 +12,7 @@ export const phoneOk = (p: string) => /^0[789][01]\d{8}$/.test(p);
 // Same formula as the database (the database is the one that really charges): road km = straight line x 1.3
 export const km = (a: [number, number], b: [number, number]) => { const r = (x: number) => x * Math.PI / 180; const h = Math.sin(r(b[0] - a[0]) / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(r(b[1] - a[1]) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)) * 1.3; };
 export const fee = (k: number) => Math.max(500, Math.round((300 + 150 * k) / 50) * 50);
+export const kindIcon = (k: string) => k === 'bakery' ? '🥖' : k === 'grill' ? '🔥' : '🍲';
 export const home = (r: string) => ({ customer: '/', vendor: '/vendor', rider: '/rider', admin: '/admin' } as Record<string, string>)[r] || '/';
 export function useMe(need?: string) {
   const r = useRouter();

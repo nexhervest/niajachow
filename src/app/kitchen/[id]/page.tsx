@@ -1,4 +1,5 @@
 'use client';
+import { kindIcon } from '@/lib/app';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
@@ -15,7 +16,7 @@ export default function Kitchen() {
   const groups: Record<string, any[]> = {}; (k.menu || []).forEach((m: any) => { (groups[m.category] ||= []).push(m); });
   return <><Top /><div className="wrap" style={{ paddingTop: 16 }}>
     {k.cover_url && <img className="cover" src={k.cover_url} alt="" />}
-    <div className="ok">{k.logo_url ? <img src={k.logo_url} alt="" style={{ width: 80, height: 80, borderRadius: 20, objectFit: 'cover' }} /> : <div className="big">{k.kind === 'bakery' ? '🥖' : '🍲'}</div>}<h1>{k.shop_name}</h1>
+    <div className="ok">{k.logo_url ? <img src={k.logo_url} alt="" style={{ width: 80, height: 80, borderRadius: 20, objectFit: 'cover' }} /> : <div className="big">{kindIcon(k.kind)}</div>}<h1>{k.shop_name}</h1>
       <p>{k.area ? k.area + ', ' : ''}{k.city} · <span className={'pill ' + (k.is_open ? 'paid' : 'unpaid')}>{k.is_open ? 'Open now' : 'Closed'}</span></p>
       <p><b>{k.rating ? `⭐ ${k.rating}` : 'New'}</b> {k.reviews > 0 && `(${k.reviews} ratings)`} · {k.orders} orders delivered</p></div>
     {k.is_open ? <Link className="btn" href={`/?shop=${k.id}`}>Order from this kitchen</Link> : <p className="note"><b>This kitchen is closed right now. Please check again later.</b></p>}

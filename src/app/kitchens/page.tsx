@@ -1,4 +1,5 @@
 'use client';
+import { kindIcon } from '@/lib/app';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { sb } from '@/lib/sb';
@@ -14,8 +15,8 @@ export default function Kitchens() {
     .sort((a, b) => f === 'top' ? (b.rating || 0) - (a.rating || 0) : Number(b.is_open) - Number(a.is_open) || (b.rating || 0) - (a.rating || 0));
   return <><Top /><div className="wrap" style={{ paddingTop: 16 }}><h1>Kitchens &amp; bakeries{city ? ` · ${city.name}` : ''}</h1>
     <div className="search">🔍<input value={q} onChange={e => setQ(e.target.value)} placeholder="Search kitchen, bakery or area…" /></div>
-    <div className="chips">{[['all', 'All'], ['open', 'Open now'], ['top', '⭐ Top rated'], ['kitchen', '🍲 Kitchens'], ['bakery', '🥖 Bakeries']].map(([k, n]) => <button key={k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{n}</button>)}</div>
+    <div className="chips">{[['all', 'All'], ['open', 'Open now'], ['top', '⭐ Top rated'], ['kitchen', '🍲 Kitchens'], ['bakery', '🥖 Bakeries'], ['grill', '🔥 Street Food & Grills']].map(([k, n]) => <button key={k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{n}</button>)}</div>
     {dishes.length > 0 && <><h2>Dishes</h2>{dishes.map(d => <Link key={d.id} className="trow" href={`/kitchen/${d.vendor_id}`}><div><b>{d.emoji} {d.name}</b><small>{d.vendors.shop_name}</small></div><b>₦{d.price.toLocaleString('en-NG')}</b></Link>)}<h2>Kitchens</h2></>}
-    {ks === null ? <p className="empty">…</p> : !list.length ? <p className="empty">No kitchen found.</p> : list.map(k => <Link key={k.id} href={`/kitchen/${k.id}`} className="item" style={{ textDecoration: 'none', color: 'inherit' }}><div className="pic">{k.logo_url ? <img src={k.logo_url} alt="" /> : k.kind === 'bakery' ? '🥖' : '🍲'}</div>
+    {ks === null ? <p className="empty">…</p> : !list.length ? <p className="empty">No kitchen found.</p> : list.map(k => <Link key={k.id} href={`/kitchen/${k.id}`} className="item" style={{ textDecoration: 'none', color: 'inherit' }}><div className="pic">{k.logo_url ? <img src={k.logo_url} alt="" /> : kindIcon(k.kind)}</div>
       <div className="inf"><h3>{k.shop_name}</h3><small>{k.area || ''} · {k.items} items</small><div className="price">{k.rating ? `⭐ ${k.rating} (${k.reviews})` : 'New'}</div><span className={'pill ' + (k.is_open ? 'paid' : 'unpaid')}>{k.is_open ? 'Open' : 'Closed'}</span></div><span className="add" style={{ display: 'grid', placeItems: 'center' }}>View</span></Link>)}</div></>;
 }
